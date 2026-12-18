@@ -36,7 +36,7 @@ eshock_2_on = 0; %Equals 1 if expectation shock for agent 2 is activated
 
 seedstate = 7; %Set state value for pseudo random number generator
 stream = RandStream('mt19937ar','Seed',seedstate);
-RandStream.setDefaultStream(stream);
+RandStream.setGlobalStream(stream);
 
 %Deep parameters of the model (from Mathematica notebook)
 ro  = 0.95; %AR parameter on shock

@@ -29,7 +29,7 @@ function [stats_returns,stats_pdratio,stats_predictability,stats_macro,stats_err
 
 %Fix random number generator
 stream = RandStream('mt19937ar','Seed',seedstate);
-RandStream.setDefaultStream(stream);
+RandStream.setGlobalStream(stream);
 
 eshock_1_on = 1; %Equals 1 if expectation shock for agent 1 is activated
 eshock_2_on = 0; %Equals 1 if expectation shock for agent 2 is activated

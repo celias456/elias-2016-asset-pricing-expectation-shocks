@@ -1,0 +1,7 @@
+# Editor backup and autosave files
+*.m~
+*.asv
+
+# Operating system files
+.DS_Store
+Thumbs.db

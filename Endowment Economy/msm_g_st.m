@@ -17,7 +17,7 @@ function [g_sT] = msm_g_st(seedstate,input,sT,EM,expectationshock,constant_2,n)
     %g_st(5): pd ratio auto covariance difference
     
 stream = RandStream('mt19937ar','Seed',seedstate);
-RandStream.setDefaultStream(stream);
+RandStream.setGlobalStream(stream);
 
 %% Declarations
 mu = input(1); %Proportion of agents in economy who have a correctly specified PLM (agent 1)

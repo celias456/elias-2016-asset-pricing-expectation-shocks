@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper listed under preferred-citation."
+type: software
+title: "Replication package for: Asset Pricing with Expectation Shocks"
+authors:
+  - family-names: Elias
+    given-names: Christopher J.
+    affiliation: Eastern Michigan University
+repository-code: "https://github.com/celias456/elias-2016-asset-pricing-expectation-shocks"
+license: MIT
+preferred-citation:
+  type: article
+  title: "Asset Pricing with Expectation Shocks"
+  authors:
+    - family-names: Elias
+      given-names: Christopher J.
+  journal: "Journal of Economic Dynamics and Control"
+  volume: 65
+  start: 68
+  end: 82
+  year: 2016
+  doi: "10.1016/j.jedc.2016.02.005"
