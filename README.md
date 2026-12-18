@@ -11,7 +11,7 @@ The paper adds persistent expectation shocks to the adaptive learning process in
 - MATLAB with the Statistics and Machine Learning Toolbox (`corr`) and the Optimization Toolbox (`fmincon`, needed only for `msm.m`).
 - No other toolboxes are needed. Two third-party functions are included; see [Third-party code](#third-party-code).
 
-The figures in the paper were produced with MATLAB R2014b on Mac OS X. This package was tested with MATLAB R2025a on Windows 11. See [Verification](#verification) for what was tested.
+The results in the paper were most likely produced with MATLAB R2014b on Mac OS X. This package was tested with MATLAB R2025a on Windows 11. See [Verification](#verification) for what was tested.
 
 ## Contents
 
@@ -158,7 +158,7 @@ Checked on 18 December 2026 with MATLAB R2025a on Windows 11. The tests were run
 
 The cause of these differences has not been established. The simulations under learning in the production economy appear to be sensitive to floating-point rounding, which can differ between MATLAB releases. The projection facility is active in a large share of periods (31% of all simulated periods in the AL runs, 46% in the ALE runs), and the first step of the learning recursion inverts a singular matrix. R2025a returns very large finite values for that inverse. The first 148 rows of the stored production `beliefs.csv` are reproduced when the inverse is set to infinity instead, and only the first row when it is not.
 
-The figure files for Figures 1 and 2 submitted with the paper record MATLAB R2014b on Mac OS X as the program that wrote them, in September 2015. The release used for the tables is not recorded.
+The figure files for Figures 1 and 2 submitted with the paper record MATLAB R2014b on Mac OS X as the program that wrote them, in September 2015. The release used for the tables was not recorded at the time; the author's recollection is that it was most likely the same one.
 
 **Figures 1 and 2.** The first section of `Graphs.m` runs in both folders and draws the published figures from `equityprice.csv` (compared by eye). Regenerating `equityprice.csv` with the settings above reproduces both columns of the endowment file and the RE1 column of the production file to the precision of the stored files. The ALE column of the production file is not reproduced exactly: the regenerated series has a correlation of 0.976 with the stored one.
 
