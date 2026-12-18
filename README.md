@@ -35,8 +35,7 @@ There are two folders, `Production Economy` and `Endowment Economy`. Each is sel
 | `msm_g_st.m` | Differences between simulated and empirical moments at given parameter values. |
 | `msm_numderiv.m`, `msm_model.m` | Numerical derivatives for standard errors, and simulation at the estimates. Called only from blocks of `msm.m` that are commented out; the paper reports no standard errors. |
 | `lom_learn_ls.m` | Law of motion under least squares learning with a decreasing gain (`lom_type = 2`). Not used in the paper; this option stops with an error with the current versions of the other files. |
-| `vmap.m` (endowment); `g_st.m`, `numderiv.m`, `simulatemoments.m` (production) | Not called by any script. `vmap.m` is the same function as `get_vmap.m`. The three production files do not run with the current versions of the other files. |
-| `gammas_pe.txt` (production), `GAMMAS_pe.txt` (endowment) | Coefficients of the other endogenous variables; see [Data](#data). |
+| `gammas_pe.txt` | Coefficients of the other endogenous variables; see [Data](#data). |
 | `NW.csv` | Moment series from the U.S. data; see [Data](#data). |
 | `equityprice.csv`, `pdratio.csv`, `forecast.csv`, `beliefs.csv` | Stored simulation output read by `Graphs.m`; see [Data](#data). |
 
@@ -53,7 +52,7 @@ The empirical data enter the code in two places:
 
 ### Model coefficients
 
-`gammas_pe.txt` and `GAMMAS_pe.txt` have seven rows, one each for output, consumption, dividends, the bond price, capital, investment and gross profit. Each row holds the coefficients that give the variable as a linear function of the equity price and the other terms in equation (B.3) of the paper. How these coefficients were computed is not documented in the code. A comment in the scripts says that the deep parameters and reduced form coefficients typed into them come from a Mathematica notebook, which is not included. The reduced form coefficients of the production economy (`a1`, `a2`, `b1`) agree with the formulas in Appendix B of the paper.
+`gammas_pe.txt` has seven rows in each folder, one each for output, consumption, dividends, the bond price, capital, investment and gross profit. Each row holds the coefficients that give the variable as a linear function of the equity price and the other terms in equation (B.3) of the paper. How these coefficients were computed is not documented in the code. A comment in the scripts says that the deep parameters and reduced form coefficients typed into them come from a Mathematica notebook, which is not included. The reduced form coefficients of the production economy (`a1`, `a2`, `b1`) agree with the formulas in Appendix B of the paper.
 
 ### Stored simulation output
 
@@ -94,6 +93,8 @@ One run of `economy_production.m` or `economy_endowment.m` gives one row of each
 4. Uncomment the lines under `%Get Statistics` inside the simulation loop, and the `statistics_simulation` line after the loop.
 
 Leave everything else as it is. The parameter values in the scripts are the estimates in Table 2; `economy_production.m` uses 0.00097 for the expectation shock standard deviation, which Table 2 reports as 0.0010.
+
+Starting values of the learning coefficients are set by `ahoc`, as a multiple of the rational expectations values. The paper gives 0.9 as the starting value for its figures. `economy_production.m` and the `msm_*.m` files in both folders use `ahoc = .9`, but `economy_endowment.m` uses `ahoc = .01`. Leave it at `.01`: the published endowment results are reproduced with that value. With `.9`, the ALE price-dividend ratio has a mean of 29.8156 and a standard deviation of 16.0841, against the published 29.8134 and 16.0873.
 
 After a run, the results are in these workspace variables:
 
@@ -169,7 +170,7 @@ The cause of these differences has not been established. The simulations under l
 
 **Other stored output.** With `T = 11003`, `n = 1`, `economy_endowment.m` as stored reproduces the RE1 column of the endowment `pdratio.csv` (variable `pdratio`), and with `lom_type = 3`, `eshock_1_on = 1` the ALE column, both to the precision of the stored file. With `T = 3000`, `n = 1`, `lom_type = 3`, `eshock_1_on = 1`, the transpose of `Phi` reproduces the endowment `beliefs.csv` to six decimals in all but 2 of its 3,001 rows (largest difference 0.0025). The RE1 column of the production `pdratio.csv` is reproduced with `T = 3000`, `n = 1` (after uncommenting the `statistics_pdratio` line), and the equity price column of `forecast.csv` in both folders with `T = 256*5`, `burn = T-256`, `n = 1`, in each case with `lom_type = 1`, `eshock_1_on = 0`. The ALE column of the production `pdratio.csv`, the production `beliefs.csv` and the two forecast columns of `forecast.csv` were not reproduced.
 
-**Not tested.** Table 1 (no data or code in this repository). The code on macOS or Linux; note that `get_gammas.m` in the `Endowment Economy` folder loads `gammas_pe.txt` while the file is named `GAMMAS_pe.txt`, which works on Windows but is expected to fail on a case-sensitive file system.
+**Not tested.** Table 1 (no data or code in this repository). The code on macOS or Linux.
 
 ## Third-party code
 
@@ -184,9 +185,12 @@ The MIT License of this repository covers only the author's own code, not these 
 
 - **v1.0.0** is the code as it was when the paper was published.
 - Changes since v1.0.0:
-  - `RandStream.setDefaultStream` was replaced with `RandStream.setGlobalStream` in `msm_g_st.m` and `msm_model.m` in the `Endowment Economy` folder and in `msm_model.m` and `simulatemoments.m` in the `Production Economy` folder. The original call was removed from MATLAB and stops the code in current releases. The seed and generator are unchanged. The main scripts and `msm_cf.m` already used `RandStream.setGlobalStream`.
+  - `RandStream.setDefaultStream` was replaced with `RandStream.setGlobalStream` in `msm_g_st.m` and `msm_model.m` in the `Endowment Economy` folder and in `msm_model.m` in the `Production Economy` folder. The original call was removed from MATLAB and stops the code in current releases. The seed and generator are unchanged. The main scripts and `msm_cf.m` already used `RandStream.setGlobalStream`.
   - Editor backup files (`*.m~`) were removed.
   - Third-party files that the code does not call were removed from the `Production Economy` folder: `maxNvalues.m` and `NeweyWestPanelStata.m`.
+  - Files that no script calls were removed: `g_st.m`, `numderiv.m` and `simulatemoments.m` from the `Production Economy` folder, which do not run with the current versions of the other files, and `vmap.m` from the `Endowment Economy` folder, which is the same function as `get_vmap.m`.
+  - `GAMMAS_pe.txt` in the `Endowment Economy` folder was renamed `gammas_pe.txt`, the name that `get_gammas.m` loads, so that the code also finds the file on systems where file names are case-sensitive.
+  - Everything removed is still available in v1.0.0.
   - This README, a license and a citation file were added.
 
 ## Citation
